@@ -1,0 +1,76 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build employee app",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Rebuild employee app",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run employee app",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify app response",
+			"type": "shell",
+			"command": "curl",
+			"args": [
+				"-I",
+				"--max-time",
+				"20",
+				"http://localhost:3000"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check app readiness",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$r = Invoke-WebRequest -Uri 'http://localhost:3000' -TimeoutSec 20 -UseBasicParsing; Write-Output $r.StatusCode"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check app with curl.exe",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-I",
+				"--max-time",
+				"20",
+				"http://localhost:3000"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
