@@ -3,20 +3,32 @@ import { authenticateUser } from "@/lib/auth";
 import { createSessionToken, SESSION_COOKIE_NAME } from "@/lib/session";
 
 export async function POST(request: Request) {
+  let body: { identifier?: string; password?: string };
+
   try {
-    const body = (await request.json()) as {
+    body = (await request.json()) as {
       identifier?: string;
       password?: string;
     };
+  } catch {
+    return NextResponse.json(
+      { error: "Invalid JSON payload." },
+      { status: 400 }
+    );
+  }
 
-    if (!body.identifier || !body.password) {
-      return NextResponse.json(
-        { error: "Email/Employee ID and password are required." },
-        { status: 400 }
-      );
-    }
+  const identifier = body.identifier?.trim();
+  const password = body.password;
 
-    const result = await authenticateUser(body.identifier, body.password);
+  if (!identifier || !password) {
+    return NextResponse.json(
+      { error: "Email/Employee ID and password are required." },
+      { status: 400 }
+    );
+  }
+
+  try {
+    const result = await authenticateUser(identifier, password);
     if (!result.user) {
       return NextResponse.json(
         { error: result.error ?? "Invalid credentials." },
@@ -45,10 +57,11 @@ export async function POST(request: Request) {
     });
 
     return response;
-  } catch {
+  } catch (err) {
+    console.error("LOGIN ERROR:", err);
     return NextResponse.json(
-      { error: "Invalid request payload." },
-      { status: 400 }
+      { error: err instanceof Error ? err.message : "Internal server error" },
+      { status: 500 }
     );
   }
 }
